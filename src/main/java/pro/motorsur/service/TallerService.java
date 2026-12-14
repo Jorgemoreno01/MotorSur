@@ -94,10 +94,18 @@ public class TallerService {
         if (propietario == null){
             throw new IllegalArgumentException("El propietario no puede ser nulo.");
         }
+        Propietario propietarioRegistrado = buscarPropietario(propietario.getRut());
+
+        if (propietarioRegistrado == null) {
+            throw new IllegalArgumentException("El propietario no está registrado");
+        }
+
         taller.validarRegistroVehiculo(vehiculo);
-        propietario.validarVehiculo(vehiculo);
+        propietarioRegistrado.validarVehiculo(vehiculo);
+
         vehiculoDAO.registrarVehiculo(vehiculo, propietario);
-        propietario.agregarVehiculo(vehiculo);
+
+        propietarioRegistrado.agregarVehiculo(vehiculo);
         taller.registrarVehiculo(vehiculo);
     }
 
