@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="550.0" prefWidth="478.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pro.motorsur.controller.RegistroController">
+   <children>
+      <VBox alignment="CENTER" prefWidth="478.0" spacing="3.0">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <children>
+            <Label text="Registrar un nuevo vehículo">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Label>
+            <VBox prefHeight="139.0" prefWidth="438.0" spacing="2.0">
+               <children>
+                  <Label alignment="CENTER" contentDisplay="CENTER" text="Datos del propietario:" />
+                  <Label text="Rut:" />
+                  <TextField fx:id="txtRut" promptText="Ingrese su rut:" />
+                  <Label text="Nombre completo:" />
+                  <TextField fx:id="txtNombrePropietario" promptText="Ingrese su nombre completo" />
+                  <Label text="Teléfono:" />
+                  <TextField fx:id="txtTelefono" promptText="Ingrese su teléfono" />
+               </children>
+            </VBox>
+            <Label text="Tipo Vehículo:" />
+            <ComboBox fx:id="cbTipoVehiculo" prefWidth="300.0" promptText="Selecciona un tipo" />
+            <Label text="Marca:" />
+            <TextField fx:id="txtMarca" prefHeight="26.0" prefWidth="300.0" promptText="Ingrese la marca" />
+            <Label text="Modelo:" />
+            <TextField fx:id="txtModelo" prefWidth="300.0" promptText="Ingrese el modelo" />
+            <Label text="Año de fabricación:" />
+            <TextField fx:id="txtAnio" prefWidth="300.0" promptText="Ingrese el año de fabricación:" />
+            <Label text="Kilometraje:" />
+            <TextField fx:id="txtKilometraje" prefWidth="300.0" promptText="Ingrese el kilometraje" />
+            <Label text="Patente:" />
+            <TextField fx:id="txtPatente" prefWidth="300.0" promptText="Ingrese la patente:" />
+            <VBox fx:id="formAuto" prefHeight="102.0" prefWidth="438.0" spacing="8.0">
+               <children>
+                  <Label text="Número de puertas:" />
+                  <TextField fx:id="txtPuertas" prefHeight="26.0" prefWidth="287.0" promptText="Ingrese el número de puertas" />
+                  <Label text="Combustible:" />
+                  <ComboBox fx:id="cbCombustible" prefHeight="26.0" prefWidth="207.0" promptText="Ingrese el tipo de combustible" />
+               </children>
+            </VBox>
+            <VBox fx:id="formMotocicleta" prefHeight="90.0" prefWidth="438.0" spacing="8.0">
+               <children>
+                  <Label text="Cilindrada (cc):" />
+                  <TextField fx:id="txtCilindrada" promptText="Ingrese la cilindrada" />
+                  <Label text="Tipo de uso:" />
+                  <ComboBox fx:id="cbTipoUso" prefHeight="26.0" prefWidth="209.0" promptText="Ingrese el tipo de uso" />
+               </children>
+            </VBox>
+            <VBox fx:id="formCamion" prefHeight="18.0" prefWidth="438.0" spacing="8.0">
+               <children>
+                  <Label text="Capacidad de carga (ton):" />
+                  <TextField fx:id="txtCapacidadCarga" promptText="Ingrese la capacidad de carga" />
+                  <Label text="Número de ejes:" />
+                  <TextField fx:id="txtEjes" promptText="Ingrese la cantidad de ejes" />
+               </children>
+            </VBox>
+            <Button fx:id="btnGuardar" alignment="CENTER_RIGHT" lineSpacing="10.0" mnemonicParsing="false" onAction="#registrar" text="Guardar" />
+            <Button fx:id="btnCancelar" alignment="CENTER_RIGHT" lineSpacing="10.0" mnemonicParsing="false" onAction="#cancelar" text="Cancelar" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

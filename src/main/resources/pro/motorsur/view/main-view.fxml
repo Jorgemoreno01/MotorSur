@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="605.0" prefWidth="907.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pro.motorsur.controller.MainController">
+   <children>
+      <BorderPane layoutX="4.0" layoutY="9.0" prefHeight="600.0" prefWidth="900.0">
+         <top>
+            <VBox alignment="CENTER_LEFT" prefHeight="90.0" prefWidth="100.0" spacing="8.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Label text="MotoSur">
+                     <font>
+                        <Font name="System Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <Label text="Sistema de gestión de taller mecánico">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+            </VBox>
+         </top>
+         <center>
+            <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="TOP_LEFT">
+               <padding>
+                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+               </padding>
+               <children>
+                  <Label text="Vehículos registrados">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <TableView fx:id="tablaVehiculos" prefHeight="400.0" prefWidth="850.0">
+                    <columns>
+                      <TableColumn fx:id="colPatente" prefWidth="87.99999731779099" text="Patente" />
+                      <TableColumn fx:id="colTipo" prefWidth="95.1999740600586" text="Tipo" />
+                        <TableColumn fx:id="colMarca" prefWidth="149.6000213623047" text="Marca" />
+                        <TableColumn fx:id="colEstado" prefWidth="159.199951171875" text="Estado" />
+                        <TableColumn fx:id="colModelo" maxWidth="285.6000671386719" prefWidth="237.60006713867188" text="Modelo" />
+                        <TableColumn fx:id="colCosto" minWidth="0.0" prefWidth="136.79998779296875" text="Costo" />
+                    </columns>
+                  </TableView>
+                  <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+                     <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                     </padding>
+                     <children>
+                        <Button fx:id="btnRegistrar" mnemonicParsing="false" onAction="#abrirFormulario" text="Registrar vehículo" />
+                        <Button fx:id="btnEntregar" mnemonicParsing="false" onAction="#entregarVehiculo" text="Entregar vehículo" />
+                        <Button fx:id="btnAvanzarEstado" mnemonicParsing="false" onAction="#avanzarEstado" text="Avanzar estado" />
+                        <Button fx:id="btnReingresar" mnemonicParsing="false" onAction="#abrirVentanaReingreso" text="Reingresar vehículo" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </center>
+      </BorderPane>
+   </children>
+</AnchorPane>
