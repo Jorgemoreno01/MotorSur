@@ -31,7 +31,7 @@ public class VehiculoDAO {
 
 
                 int resultado = ps.executeUpdate();
-                if (resultado == 0) {
+                if (resultado != 1) {
                     throw new RuntimeException("No se pudo registrar un vehiculo");
                 }
 
@@ -44,7 +44,7 @@ public class VehiculoDAO {
                         psAuto.setString(3, auto.getCombustible().name());
 
                         int resultadoAuto = psAuto.executeUpdate();
-                        if (resultadoAuto == 0) {
+                        if (resultadoAuto != 1) {
                             throw new RuntimeException("No se pudo registrar un auto");
                         }
 
@@ -59,7 +59,7 @@ public class VehiculoDAO {
                         psMoto.setString(3, motocicleta.getTipoUso().name());
 
                         int resultadoMoto = psMoto.executeUpdate();
-                        if (resultadoMoto == 0) {
+                        if (resultadoMoto != 1) {
                             throw new RuntimeException("No se pudo registrar un motocicleta");
                         }
                     }
@@ -73,7 +73,7 @@ public class VehiculoDAO {
                         psCamion.setInt(3, camion.getCantidadEjes());
 
                         int resultadoCamion = psCamion.executeUpdate();
-                        if (resultadoCamion == 0) {
+                        if (resultadoCamion != 1) {
                             throw new RuntimeException("No se pudo registrar un camion");
                         }
                     }
@@ -100,8 +100,15 @@ public class VehiculoDAO {
     }
 
     public void actualizarEstado(Vehiculo vehiculo, EstadoMantencion estadoMantencion) {
-        String sqlActualizarEstado =
-                "UPDATE VEHICULO SET ESTADO_MANTENCION = ? WHERE PATENTE = ?";
+        String sqlActualizarEstado = "UPDATE VEHICULO SET ESTADO_MANTENCION = ? WHERE PATENTE = ?";
+
+        if (vehiculo == null) {
+            throw new IllegalArgumentException("El vehículo no puede ser nulo");
+        }
+
+        if (estadoMantencion == null) {
+            throw new IllegalArgumentException("El estado no puede ser nulo");
+        }
 
         try (Connection conn = ConexionBD.obtenerConexion();
         PreparedStatement ps = conn.prepareStatement(sqlActualizarEstado)){
@@ -110,7 +117,7 @@ public class VehiculoDAO {
             ps.setString(2, vehiculo.getPatente());
 
             int resultado = ps.executeUpdate();
-            if (resultado == 0) {
+            if (resultado != 1) {
                 throw new RuntimeException("No se pudo actualizar el estado del vehículo");
             }
         } catch (SQLException e) {
