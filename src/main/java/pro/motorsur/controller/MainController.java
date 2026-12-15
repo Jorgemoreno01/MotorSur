@@ -76,9 +76,12 @@ public class MainController {
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estadoMantencion"));
         colTipo.setCellValueFactory(celda -> new ReadOnlyStringWrapper(celda.getValue().getClass().getSimpleName()));
         colCosto.setCellValueFactory(celda -> new ReadOnlyObjectWrapper<>(celda.getValue().calcularCosto()));
-
-        tallerService.cargarDatosIniciales();
-        datosVehiculos.setAll(tallerService.obtenerVehiculos());
+        try {
+            tallerService.cargarDatosIniciales();
+            datosVehiculos.setAll(tallerService.obtenerVehiculos());
+        } catch (RuntimeException e){
+            mostrarMensaje(Alert.AlertType.ERROR, "No fue posible conectar con la base de datos o consultar sus tablas. - Verifica que Oracle esté disponible y que la base de datos esté configurada.","Error de conexión");
+        }
     }
 
     @FXML
